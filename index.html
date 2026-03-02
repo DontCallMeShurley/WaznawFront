@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-    
+
 <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -11,20 +11,19 @@
             for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
         })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=105091509', 'ym');
-    
+
         ym(105091509, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/105091509" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
 
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Waznaw - Инфраструктурные решения и системная интеграция для цифрового бизнеса. Разработка систем, CRM интеграции, облачная инфраструктура.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Waznaw — Инфраструктурные решения и системная интеграция для цифрового бизнеса. Разработка систем, CRM интеграции, облачная инфраструктура.">
     <meta name="keywords" content="Waznaw, инфраструктура, разработка, CRM, облачные решения, системная интеграция">
     <meta name="author" content="Waznaw">
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://waznaw.ru/">
     <meta property="og:title" content="Waznaw | Инфраструктурные решения">
@@ -36,35 +35,59 @@
     <meta property="twitter:url" content="https://waznaw.ru/">
     <meta property="twitter:title" content="Waznaw | Инфраструктурные решения">
     <meta property="twitter:description" content="Инфраструктурные решения и системная интеграция для цифрового бизнеса">
-    
+
     <title>Waznaw | Инфраструктурные решения для бизнеса</title>
-    
-    <!-- Preconnect для ускорения загрузки шрифтов -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome для иконок -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Основные стили -->
     <link rel="stylesheet" href="style.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.ico"/>
+    <link rel="icon" type="image/png" href="favicon.ico">
     <link rel="apple-touch-icon" href="favicon.ico">
-    
-    <!-- Theme Color для мобильных браузеров -->
-    <meta name="theme-color" content="#7C3AED">
+    <meta name="theme-color" content="#08080f">
 </head>
 
 <body>
-    <!-- Переключатель темы -->
-    <div class="theme-switcher" id="themeSwitcher" aria-label="Переключить тему" role="button" tabindex="0">
-        <i class="fas fa-moon" aria-hidden="true"></i>
+    <!-- Animated Mesh Background -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="mesh-blob mesh-blob-1"></div>
+        <div class="mesh-blob mesh-blob-2"></div>
+        <div class="mesh-blob mesh-blob-3"></div>
     </div>
-    
-    <!-- Custom Alert -->
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Theme Toggle (separate from nav for mobile) -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" role="navigation" aria-label="Основная навигация">
+        <span class="nav-logo">W</span>
+        <div class="nav-pills">
+            <button class="nav-pill active" data-section="home" aria-current="page">
+                <i class="fas fa-home" aria-hidden="true"></i>
+                <span>Главная</span>
+            </button>
+            <button class="nav-pill" data-section="services">
+                <i class="fas fa-cube" aria-hidden="true"></i>
+                <span>Направления</span>
+            </button>
+            <button class="nav-pill" data-section="projects">
+                <i class="fas fa-folder-open" aria-hidden="true"></i>
+                <span>Проекты</span>
+            </button>
+            <button class="nav-pill" data-section="contact">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <span>Контакт</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast Alert -->
     <div class="custom-alert" id="customAlert" role="alert" aria-live="polite">
         <div class="alert-icon">
             <i class="fas fa-check-circle" aria-hidden="true"></i>
@@ -78,136 +101,209 @@
         </button>
     </div>
 
-    <!-- Hero Section -->
-    <header id="home" role="banner">
-        <div class="header-bg">
-            <div class="floating-shapes">
-                <div class="shape"></div>
-                <div class="shape"></div>
-                <div class="shape"></div>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-view">
+
+            <!-- HOME -->
+            <div class="section-panel active" data-section="home">
+                <div class="hero-inner">
+                    <h1 class="hero-title">Waznaw</h1>
+                    <div class="hero-slogan">Смотри. Думай. Создавай.</div>
+                    <p class="hero-tagline">Инфраструктурные решения и системная интеграция для цифрового бизнеса</p>
+                    <div class="hero-cta">
+                        <button class="btn-glass" id="openRequestModal">
+                            <i class="fas fa-rocket" aria-hidden="true"></i> Начать проект
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="container">
-            <div class="header-content">
-                <h1 class="logo">Waznaw</h1>
-                <div class="slogan">Смотри. Думай. Создавай</div>
-                <p class="tagline">Инфраструктурные решения и системная интеграция для цифрового бизнеса</p>
-                <button class="btn btn-primary" id="openModal">
-                    <i class="fas fa-rocket"></i> Начать проект
-                </button>
+
+            <!-- SERVICES -->
+            <div class="section-panel" data-section="services">
+                <div class="services-inner">
+                    <div class="section-header">
+                        <h2 class="section-title">Направления</h2>
+                        <p class="section-subtitle">Комплексные решения для вашего бизнеса</p>
+                    </div>
+                    <div class="services-grid">
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="service-title">Разработка систем</h3>
+                            <p class="service-description">
+                                Индивидуальные программные решения для автоматизации бизнес-процессов любой сложности.
+                                От веб-приложений до корпоративных систем.
+                            </p>
+                        </article>
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <h3 class="service-title">Системная интеграция</h3>
+                            <p class="service-description">
+                                Объединяем разрозненные системы в единое пространство.
+                                Настраиваем взаимодействие между CRM, ERP и другими бизнес-системами.
+                            </p>
+                        </article>
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h3 class="service-title">Облачная инфраструктура</h3>
+                            <p class="service-description">
+                                Надежная облачная инфраструктура для бесперебойной работы ваших сервисов 24/7.
+                            </p>
+                        </article>
+                    </div>
+                </div>
             </div>
-        </div>
-    </header>
 
-    <!-- Services Section -->
-    <section class="section services" id="services" role="region" aria-labelledby="services-title">
-        <div class="container">
-            <h2 class="section-title" id="services-title" data-aos>Наши направления</h2>
-            <p class="section-subtitle" data-aos>Комплексные решения для вашего бизнеса</p>
-
-            <div class="services-grid">
-                <article class="service-card" data-aos>
-                    <div class="service-icon">
-                        <i class="fas fa-code"></i>
+            <!-- PROJECTS -->
+            <div class="section-panel" data-section="projects">
+                <div class="projects-inner">
+                    <div class="section-header">
+                        <h2 class="section-title">Проекты</h2>
+                        <p class="section-subtitle">Реализованные решения для бизнеса и разработки</p>
                     </div>
-                    <h3 class="service-title">Разработка систем</h3>
-                    <p class="service-description">
-                        Создаем индивидуальные программные решения для автоматизации бизнес-процессов любой сложности. 
-                        От веб-приложений до корпоративных систем.
-                    </p>
-                </article>
+                    <div class="portfolio-grid">
+                        <article class="portfolio-card" data-project="waznaw" role="button" tabindex="0">
+                            <div class="portfolio-icon cloud">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3 class="portfolio-name">Waznaw Cloud</h3>
+                            <div class="portfolio-status">
+                                <span class="status-dot"></span>
+                                <span>Online</span>
+                            </div>
+                            <p class="portfolio-desc">Облачные решения для бизнеса любого масштаба</p>
+                        </article>
 
-                <article class="service-card" data-aos data-aos-delay="100">
-                    <div class="service-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <h3 class="service-title">Системная интеграция</h3>
-                    <p class="service-description">
-                        Объединяем разрозненные системы в единое пространство. 
-                        Настраиваем взаимодействие между CRM, ERP и другими бизнес-системами.
-                    </p>
-                </article>
+                        <article class="portfolio-card" data-project="weather" role="button" tabindex="0">
+                            <div class="portfolio-icon weather">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                            <h3 class="portfolio-name">Weather App</h3>
+                            <div class="portfolio-status">
+                                <span class="status-dot"></span>
+                                <span>Online</span>
+                            </div>
+                            <p class="portfolio-desc">Точный прогноз погоды с интуитивным интерфейсом</p>
+                        </article>
 
-                <article class="service-card" data-aos data-aos-delay="200">
-                    <div class="service-icon">
-                        <i class="fas fa-cloud"></i>
+                        <article class="portfolio-card" data-project="telegram" role="button" tabindex="0">
+                            <div class="portfolio-icon telegram">
+                                <i class="fab fa-telegram-plane"></i>
+                            </div>
+                            <h3 class="portfolio-name">Telegram Bot</h3>
+                            <div class="portfolio-status">
+                                <span class="status-dot"></span>
+                                <span>Online</span>
+                            </div>
+                            <p class="portfolio-desc">Площадка для перекупов техники с проверенными продавцами</p>
+                        </article>
+
+                        <article class="portfolio-card" data-project="ess" role="button" tabindex="0">
+                            <div class="portfolio-icon ess">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="portfolio-name">ESS Platform</h3>
+                            <div class="portfolio-status">
+                                <span class="status-dot"></span>
+                                <span>Online</span>
+                            </div>
+                            <p class="portfolio-desc">Генерация сайтов с актуальным SEO-контентом</p>
+                        </article>
                     </div>
-                    <h3 class="service-title">Облачная инфраструктура</h3>
-                    <p class="service-description">
-                        Разрабатываем и поддерживаем надежную облачную инфраструктуру для бесперебойной работы ваших сервисов 24/7.
-                    </p>
-                </article>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Portfolio Section -->
-    <section class="section portfolio" id="portfolio" role="region" aria-labelledby="portfolio-title">
-        <div class="container">
-            <h2 class="section-title" id="portfolio-title" data-aos>Наши проекты</h2>
-            <p class="section-subtitle" data-aos>Реализованные решения для бизнеса и разработки</p>
-
-            <div class="portfolio-grid">
-                <!-- Проект Waznaw Cloud -->
-                <article class="portfolio-card" data-aos data-aos-delay="100" onclick="openProjectModal('waznaw')" role="button" tabindex="0">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(52,211,153,0.1))">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3>Waznaw Cloud</h3>
-                        <div class="portfolio-status status-up">
-                            <span class="status-dot"></span>
-                            <span>Online</span>
+            <!-- CONTACT -->
+            <div class="section-panel" data-section="contact">
+                <div class="contact-inner">
+                    <div class="contact-layout">
+                        <div class="contact-info-side">
+                            <h3 class="contact-info-title">Давайте создадим что-то великое</h3>
+                            <p class="contact-info-text">
+                                Готовы обсудить ваш проект. Мы всегда открыты для новых идей и партнерств.
+                            </p>
+                            <div class="contact-methods">
+                                <div class="contact-method">
+                                    <div class="contact-method-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Email</h4>
+                                        <a href="mailto:dmitriy@waznaw.ru">dmitriy@waznaw.ru</a>
+                                    </div>
+                                </div>
+                                <div class="contact-method">
+                                    <div class="contact-method-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Время ответа</h4>
+                                        <p>В течение 24 часов</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <p>Инфраструктурные облачные решения для бизнеса любого масштаба</p>
-                    </div>
-                </article>
 
-                <!-- Проект Weather App -->
-                <article class="portfolio-card" data-aos data-aos-delay="200" onclick="openProjectModal('weather')" role="button" tabindex="0">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(251,191,36,0.1))">
-                        <i class="fas fa-cloud-sun"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3>Weather App</h3>
-                        <div class="portfolio-status status-up">
-                            <span class="status-dot"></span>
-                            <span>Online</span>
+                        <div class="contact-form-side">
+                            <form id="contactForm" novalidate>
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Имя *</label>
+                                    <input type="text" id="name" name="name" class="form-control" placeholder="Иван Иванов" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact2" class="form-label">Email или телефон *</label>
+                                    <input type="text" id="contact2" name="contact2" class="form-control" placeholder="email@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Тема *</label>
+                                    <input type="text" id="subject" name="subject" class="form-control" placeholder="Разработка веб-приложения" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Сообщение *</label>
+                                    <textarea id="message" name="message" class="form-control" placeholder="Расскажите о вашем проекте..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary-solid" style="width: 100%;">
+                                    <i class="fas fa-paper-plane"></i> Отправить
+                                </button>
+                            </form>
                         </div>
-                        <p>Интерактивное приложение с точным прогнозом погоды и аналитикой</p>
                     </div>
-                </article>
-
-                <!-- Проект Telegram Bot -->
-                <article class="portfolio-card" data-aos data-aos-delay="300" onclick="openProjectModal('telegram')" role="button" tabindex="0">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(96,165,250,0.1))">
-                        <i class="fab fa-telegram-plane"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3>Telegram Bot</h3>
-                        <div class="portfolio-status status-up">
-                            <span class="status-dot"></span>
-                            <span>Online</span>
-                        </div>
-                        <p>Мини площадка для перекупов техники с проверенными продавцами</p>
-                    </div>
-                </article>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Project Modals -->
-    
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <span>&copy; 2025 Waznaw</span>
+        <span class="footer-sep">&middot;</span>
+        <span>ИП Вазанов Д.А.</span>
+        <span class="footer-sep">&middot;</span>
+        <span>ИНН 212701856532</span>
+        <span class="footer-sep">&middot;</span>
+        <span>ОГРН 322213000008869</span>
+    </footer>
+
+    <!-- PROJECT MODALS -->
+
     <!-- Sender Modal -->
-    <div id="senderModal" class="project-modal" role="dialog" aria-labelledby="senderModalTitle" aria-hidden="true">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal('sender')" aria-label="Закрыть модальное окно">
+    <div id="senderModal" class="modal-overlay" role="dialog" aria-labelledby="senderModalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeProjectModal('sender')" aria-label="Закрыть">
                 <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
                 <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
             </button>
             <div class="modal-header">
                 <h3 id="senderModalTitle">Sender</h3>
-                <div class="portfolio-status status-up">
+                <div class="portfolio-status">
                     <span class="status-dot"></span>
                     <span>Online</span>
                 </div>
@@ -232,19 +328,17 @@
                 <div class="project-description">
                     <h4>Описание проекта</h4>
                     <p>
-                        Мощный сервис для массовых рассылок покупателям маркетплейсов. 
-                        Поддерживает сегментацию аудитории, персонализацию сообщений и гибкую систему триггеров. 
-                        Интеграция с OZON позволяет автоматизировать маркетинговые кампании типа "купил товар А - получи промокод на товар Б".
+                        Мощный сервис для массовых рассылок покупателям маркетплейсов.
+                        Поддерживает сегментацию аудитории, персонализацию сообщений и гибкую систему триггеров.
+                        Интеграция с OZON позволяет автоматизировать маркетинговые кампании.
                     </p>
-
                     <h4>Ключевые функции</h4>
                     <p>
-                        • Массовые рассылки с персонализацией<br>
-                        • Интеграция с маркетплейсами<br>
-                        • Триггерные кампании и автоворонки<br>
-                        • Детальная аналитика конверсий
+                        &bull; Массовые рассылки с персонализацией<br>
+                        &bull; Интеграция с маркетплейсами<br>
+                        &bull; Триггерные кампании и автоворонки<br>
+                        &bull; Детальная аналитика конверсий
                     </p>
-
                     <h4>Технологический стек</h4>
                     <div class="tech-tags">
                         <span>.NET Core</span>
@@ -260,15 +354,16 @@
     </div>
 
     <!-- Waznaw Cloud Modal -->
-    <div id="waznawModal" class="project-modal" role="dialog" aria-labelledby="waznawModalTitle" aria-hidden="true">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal('waznaw')" aria-label="Закрыть модальное окно">
+    <div id="waznawModal" class="modal-overlay" role="dialog" aria-labelledby="waznawModalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeProjectModal('waznaw')" aria-label="Закрыть">
                 <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
                 <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
             </button>
             <div class="modal-header">
                 <h3 id="waznawModalTitle">Waznaw Cloud</h3>
-                <div class="portfolio-status status-up">
+                <div class="portfolio-status">
                     <span class="status-dot"></span>
                     <span>Online</span>
                 </div>
@@ -293,21 +388,18 @@
                 <div class="project-description">
                     <h4>Описание проекта</h4>
                     <p>
-                        Комплексная платформа облачных решений для бизнеса. 
-                        Включает виртуальные серверы с автомасштабированием, управляемые базы данных, 
-                        объектное хранилище S3-совместимое и глобальную CDN. 
-                        Обеспечивает 99.9% доступность сервисов.
+                        Комплексная платформа облачных решений для бизнеса.
+                        Включает виртуальные серверы с автомасштабированием, управляемые базы данных,
+                        S3-совместимое хранилище и глобальную CDN. 99.9% доступность.
                     </p>
-
-                    <h4>Преимущества платформы</h4>
+                    <h4>Преимущества</h4>
                     <p>
-                        • Автоматическое масштабирование под нагрузку<br>
-                        • Резервное копирование и восстановление<br>
-                        • DDoS-защита и Web Application Firewall<br>
-                        • Мониторинг и алерты в реальном времени<br>
-                        • Pay-as-you-go модель оплаты
+                        &bull; Автоматическое масштабирование под нагрузку<br>
+                        &bull; Резервное копирование и восстановление<br>
+                        &bull; DDoS-защита и WAF<br>
+                        &bull; Мониторинг и алерты в реальном времени<br>
+                        &bull; Pay-as-you-go модель оплаты
                     </p>
-
                     <h4>Технологический стек</h4>
                     <div class="tech-tags">
                         <span>Kubernetes</span>
@@ -324,15 +416,16 @@
     </div>
 
     <!-- Weather App Modal -->
-    <div id="weatherModal" class="project-modal" role="dialog" aria-labelledby="weatherModalTitle" aria-hidden="true">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal('weather')" aria-label="Закрыть модальное окно">
+    <div id="weatherModal" class="modal-overlay" role="dialog" aria-labelledby="weatherModalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeProjectModal('weather')" aria-label="Закрыть">
                 <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
                 <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
             </button>
             <div class="modal-header">
                 <h3 id="weatherModalTitle">Weather App</h3>
-                <div class="portfolio-status status-up">
+                <div class="portfolio-status">
                     <span class="status-dot"></span>
                     <span>Online</span>
                 </div>
@@ -349,7 +442,7 @@
                     <div class="meta-item">
                         <i class="fas fa-link"></i>
                         <div>
-                            <span>Демо версия</span>
+                            <span>Демо</span>
                             <a href="https://weather.waznaw.ru" target="_blank" rel="noopener noreferrer">weather.waznaw.ru</a>
                         </div>
                     </div>
@@ -357,23 +450,18 @@
                 <div class="project-description">
                     <h4>Описание проекта</h4>
                     <p>
-                        Современное погодное приложение с интуитивным интерфейсом для отслеживания погоды в любой точке мира. 
-                        Использует открытые данные Open-Meteo API, что позволяет работать без ограничений и API-ключей. 
-                        Полностью адаптивный дизайн обеспечивает комфортное использование на любых устройствах.
+                        Современное погодное приложение для отслеживания погоды в любой точке мира.
+                        Использует Open-Meteo API. Полностью адаптивный дизайн.
                     </p>
-
-                    <h4>Функциональные возможности</h4>
+                    <h4>Возможности</h4>
                     <p>
-                        • Текущая погода с детальной информацией<br>
-                        • Почасовой прогноз на 24 часа с графиками<br>
-                        • Недельный прогноз с трендами<br>
-                        • История поисковых запросов за неделю<br>
-                        • Автоопределение местоположения<br>
-                        • Темная и светлая темы оформления<br>
-                        • Автодополнение при поиске городов<br>
-                        • Офлайн-режим с кешированием данных
+                        &bull; Текущая погода с детальной информацией<br>
+                        &bull; Почасовой прогноз на 24 часа<br>
+                        &bull; Недельный прогноз с трендами<br>
+                        &bull; Автоопределение местоположения<br>
+                        &bull; Темная и светлая темы<br>
+                        &bull; Офлайн-режим с кешированием
                     </p>
-
                     <h4>Технологический стек</h4>
                     <div class="tech-tags">
                         <span>HTML5</span>
@@ -390,15 +478,16 @@
     </div>
 
     <!-- Telegram Bot Modal -->
-    <div id="telegramModal" class="project-modal" role="dialog" aria-labelledby="telegramModalTitle" aria-hidden="true">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal('telegram')" aria-label="Закрыть модальное окно">
+    <div id="telegramModal" class="modal-overlay" role="dialog" aria-labelledby="telegramModalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeProjectModal('telegram')" aria-label="Закрыть">
                 <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
                 <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
             </button>
             <div class="modal-header">
                 <h3 id="telegramModalTitle">Telegram Bot</h3>
-                <div class="portfolio-status status-up">
+                <div class="portfolio-status">
                     <span class="status-dot"></span>
                     <span>Online</span>
                 </div>
@@ -423,21 +512,17 @@
                 <div class="project-description">
                     <h4>Описание проекта</h4>
                     <p>
-                        Мини площадка типа Авито для перекупов техники с проверенными продавцами. 
-                        Telegram-бот предоставляет удобный интерфейс для поиска и покупки техники у проверенных продавцов. 
-                        Платформа обеспечивает безопасные сделки и фильтрацию по надежности продавцов.
+                        Площадка типа Авито для перекупов техники с проверенными продавцами.
+                        Удобный интерфейс для поиска и покупки техники. Безопасные сделки.
                     </p>
-
                     <h4>Ключевые функции</h4>
                     <p>
-                        • Каталог техники с детальными описаниями<br>
-                        • Система проверки и верификации продавцов<br>
-                        • Удобный поиск и фильтрация товаров<br>
-                        • Безопасные сделки между покупателями и продавцами<br>
-                        • Уведомления о новых предложениях<br>
-                        • Интеграция с Telegram для быстрого доступа
+                        &bull; Каталог техники с детальными описаниями<br>
+                        &bull; Система верификации продавцов<br>
+                        &bull; Удобный поиск и фильтрация<br>
+                        &bull; Безопасные сделки<br>
+                        &bull; Уведомления о новых предложениях
                     </p>
-
                     <h4>Технологический стек</h4>
                     <div class="tech-tags">
                         <span>React</span>
@@ -451,127 +536,99 @@
         </div>
     </div>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact" role="region" aria-labelledby="contact-title">
-        <div class="container">
-            <div class="contact-container">
-                <div class="contact-info" data-aos>
-                    <h3 class="contact-title" id="contact-title">Давайте создадим что-то великое</h3>
-                    <p class="contact-text">
-                        Готовы обсудить ваш проект или ответить на любые вопросы. 
-                        Мы всегда открыты для новых идей и партнерств. 
-                        Свяжитесь с нами, и мы найдем оптимальное решение для вашего бизнеса.
-                    </p>
-
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="contact-details">
-                                <h4>Email</h4>
-                                <a href="mailto:dmitriy@waznaw.ru">dmitriy@waznaw.ru</a>
-                            </div>
+    <!-- ESS Platform Modal -->
+    <div id="essModal" class="modal-overlay" role="dialog" aria-labelledby="essModalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeProjectModal('ess')" aria-label="Закрыть">
+                <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
+                <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
+            </button>
+            <div class="modal-header">
+                <h3 id="essModalTitle">ESS Platform</h3>
+                <div class="portfolio-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <span>Дата запуска</span>
+                            <strong>2025</strong>
                         </div>
-
-                        <div class="contact-method">
-                            <div class="contact-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div class="contact-details">
-                                <h4>Время ответа</h4>
-                                <p>В течение 24 часов</p>
-                            </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-link"></i>
+                        <div>
+                            <span>Ссылка</span>
+                            <a href="https://ess.waznaw.ru" target="_blank" rel="noopener noreferrer">ess.waznaw.ru</a>
                         </div>
                     </div>
                 </div>
-
-                <div class="contact-form" data-aos data-aos-delay="100">
-                    <form id="contactForm" novalidate>
-                        <div class="form-group">
-                            <label for="name" class="form-label">Ваше имя *</label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="Иван Иванов" required aria-required="true">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="contact2" class="form-label">Email или телефон *</label>
-                            <input type="text" id="contact2" name="contact2" class="form-control" placeholder="email@example.com или +7 999 999-99-99" required aria-required="true">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subject" class="form-label">Тема обращения *</label>
-                            <input type="text" id="subject" name="subject" class="form-control" placeholder="Разработка веб-приложения" required aria-required="true">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message" class="form-label">Сообщение *</label>
-                            <textarea id="message" name="message" class="form-control" placeholder="Расскажите о вашем проекте, задачах и ожидаемых результатах..." required aria-required="true"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-secondary" style="width: 100%;">
-                            <i class="fas fa-paper-plane"></i> Отправить сообщение
-                        </button>
-                    </form>
+                <div class="project-description">
+                    <h4>Описание проекта</h4>
+                    <p>
+                        Платформа для автоматической генерации сайтов и наполнения их
+                        актуальным SEO-оптимизированным контентом. Позволяет быстро создавать
+                        и масштабировать веб-присутствие с минимальными затратами.
+                    </p>
+                    <h4>Ключевые функции</h4>
+                    <p>
+                        &bull; Автоматическая генерация сайтов<br>
+                        &bull; SEO-оптимизация контента<br>
+                        &bull; Фоновая обработка задач<br>
+                        &bull; Масштабируемая инфраструктура
+                    </p>
+                    <h4>Технологический стек</h4>
+                    <div class="tech-tags">
+                        <span>Vue.js</span>
+                        <span>C#</span>
+                        <span>Hangfire</span>
+                        <span>Redis</span>
+                        <span>Kubernetes</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer role="contentinfo">
-        <div class="container">
-            <h3 class="footer-logo">Waznaw</h3>
-            <p class="footer-text">
-                Инфраструктурные решения для цифрового бизнеса. 
-                Создаем надежные системы, которые работают и приносят результат.
-            </p>
-            <div class="copyright">
-                <p>© 2025 Waznaw. Все права защищены.</p>
-                <p>ИП Вазанов Дмитрий Андреевич • ИНН 212701856532 • ОГРН 322213000008869</p>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <!-- Request Modal -->
-    <div class="modal" id="requestModal" role="dialog" aria-labelledby="requestModalTitle" aria-hidden="true">
-        <div class="modal-content">
-            <button class="close-modal" id="closeModal" aria-label="Закрыть модальное окно">
+    <div id="requestModal" class="modal-overlay" role="dialog" aria-labelledby="requestModalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" id="closeRequestModal" aria-label="Закрыть">
                 <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
                 <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
             </button>
             <h3 class="modal-title" id="requestModalTitle">Начать новый проект</h3>
-
             <form id="requestForm" novalidate>
                 <div class="form-group">
-                    <label for="modalName" class="form-label">Ваше имя *</label>
-                    <input type="text" id="modalName" name="modalName" class="form-control" placeholder="Иван Иванов" required aria-required="true">
+                    <label for="modalName" class="form-label">Имя *</label>
+                    <input type="text" id="modalName" name="modalName" class="form-control" placeholder="Иван Иванов" required>
                 </div>
-
                 <div class="form-group">
-                    <label for="modalContact" class="form-label">Контактные данные *</label>
-                    <input type="text" id="modalContact" name="modalContact" class="form-control" placeholder="Email или телефон" required aria-required="true">
+                    <label for="modalContact" class="form-label">Контакт *</label>
+                    <input type="text" id="modalContact" name="modalContact" class="form-control" placeholder="Email или телефон" required>
                 </div>
-
                 <div class="form-group">
                     <label for="modalSubject" class="form-label">Тип проекта *</label>
-                    <input type="text" id="modalSubject" name="modalSubject" class="form-control" placeholder="Веб-приложение, мобильное приложение, интеграция..." required aria-required="true">
+                    <input type="text" id="modalSubject" name="modalSubject" class="form-control" placeholder="Веб-приложение, интеграция..." required>
                 </div>
-
                 <div class="form-group">
-                    <label for="modalMessage" class="form-label">Описание проекта *</label>
-                    <textarea id="modalMessage" name="modalMessage" class="form-control" rows="4" placeholder="Опишите вашу идею, цели и ожидания..." required aria-required="true"></textarea>
+                    <label for="modalMessage" class="form-label">Описание *</label>
+                    <textarea id="modalMessage" name="modalMessage" class="form-control" rows="3" placeholder="Опишите вашу идею..." required></textarea>
                 </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <button type="submit" class="btn-primary-solid" style="width: 100%;">
                     <i class="fas fa-rocket"></i> Отправить заявку
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- JavaScript -->
     <script src="index.js"></script>
-
 </body>
 
 </html>

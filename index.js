@@ -1,611 +1,404 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Инициализация
-    initThemeSwitcher();
-    initAnimations();
+document.addEventListener('DOMContentLoaded', function () {
+
+    // --- Init ---
+    initNavigation();
+    initTheme();
+    initCursorGlow();
     initModals();
     initForms();
-    initSmoothScroll();
     initAccessibility();
-    initProjectCards();
-    
-    // Переключение темы с анимацией
-    function initThemeSwitcher() {
-        const themeSwitcher = document.getElementById('themeSwitcher');
-        const themeIcon = themeSwitcher.querySelector('i');
-        
-        // Проверяем сохраненную тему или системные предпочтения
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-        
-        if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
-            document.body.classList.add('dark-mode');
-            themeIcon.classList.remove('fa-moon');
-            themeIcon.classList.add('fa-sun');
-        }
-        
-        // Обработчик клика с анимацией
-        themeSwitcher.addEventListener('click', function() {
-            document.body.classList.toggle('dark-mode');
-            
-            // Анимация иконки
-            themeSwitcher.style.transform = 'scale(1.1) rotate(180deg)';
-            setTimeout(() => {
-                themeSwitcher.style.transform = '';
-            }, 300);
-            
-            if (document.body.classList.contains('dark-mode')) {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-                updateMetaThemeColor('#0F172A');
+
+    // =====================
+    // TAB NAVIGATION
+    // =====================
+    function initNavigation() {
+        const pills = document.querySelectorAll('.nav-pill');
+        const panels = document.querySelectorAll('.section-panel');
+
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const target = pill.dataset.section;
+                switchSection(target, pills, panels);
+            });
+        });
+    }
+
+    function switchSection(target, pills, panels) {
+        if (!pills) pills = document.querySelectorAll('.nav-pill');
+        if (!panels) panels = document.querySelectorAll('.section-panel');
+
+        const currentPanel = document.querySelector('.section-panel.active');
+        const targetPanel = document.querySelector(`.section-panel[data-section="${target}"]`);
+
+        if (!targetPanel || targetPanel === currentPanel) return;
+
+        // Update nav pills
+        pills.forEach(p => {
+            p.classList.toggle('active', p.dataset.section === target);
+            if (p.dataset.section === target) {
+                p.setAttribute('aria-current', 'page');
             } else {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-                updateMetaThemeColor('#7C3AED');
+                p.removeAttribute('aria-current');
             }
         });
-        
-        // Поддержка клавиатуры
-        themeSwitcher.addEventListener('keypress', function(e) {
+
+        // Animate out current
+        if (currentPanel) {
+            currentPanel.classList.add('exit-up');
+            currentPanel.classList.remove('active');
+        }
+
+        // Animate in target
+        requestAnimationFrame(() => {
+            targetPanel.classList.add('active');
+        });
+
+        // Cleanup exit class
+        if (currentPanel) {
+            setTimeout(() => {
+                currentPanel.classList.remove('exit-up');
+            }, 600);
+        }
+    }
+
+    // =====================
+    // THEME SWITCHER
+    // =====================
+    function initTheme() {
+        const toggle = document.getElementById('themeToggle');
+        const icon = toggle.querySelector('i');
+        const saved = localStorage.getItem('waznaw-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+        // Default dark, unless saved light or system prefers light
+        if (saved === 'light' || (!saved && !prefersDark.matches)) {
+            document.body.classList.add('light-mode');
+            icon.classList.replace('fa-moon', 'fa-sun');
+            updateThemeColor('#f0f0f5');
+        }
+
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+
+            icon.classList.replace(
+                isLight ? 'fa-moon' : 'fa-sun',
+                isLight ? 'fa-sun' : 'fa-moon'
+            );
+
+            localStorage.setItem('waznaw-theme', isLight ? 'light' : 'dark');
+            updateThemeColor(isLight ? '#f0f0f5' : '#08080f');
+
+            // Quick rotation
+            toggle.style.transform = 'rotate(180deg) scale(1.1)';
+            setTimeout(() => { toggle.style.transform = ''; }, 300);
+        });
+
+        toggle.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                themeSwitcher.click();
+                toggle.click();
             }
         });
     }
-    
-    // Обновление meta theme-color
-    function updateMetaThemeColor(color) {
-        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        if (metaThemeColor) {
-            metaThemeColor.content = color;
+
+    function updateThemeColor(color) {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = color;
+    }
+
+    // =====================
+    // CURSOR GLOW
+    // =====================
+    function initCursorGlow() {
+        const glow = document.getElementById('cursorGlow');
+        if (!glow) return;
+
+        // Only on desktop
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            let raf;
+            document.addEventListener('mousemove', (e) => {
+                if (raf) cancelAnimationFrame(raf);
+                raf = requestAnimationFrame(() => {
+                    glow.style.left = e.clientX + 'px';
+                    glow.style.top = e.clientY + 'px';
+                    if (!glow.classList.contains('visible')) {
+                        glow.classList.add('visible');
+                    }
+                });
+            });
+
+            document.addEventListener('mouseleave', () => {
+                glow.classList.remove('visible');
+            });
         }
     }
-    
-    // Улучшенные анимации при скролле
-    function initAnimations() {
-        const animateElements = document.querySelectorAll('[data-aos]');
-        
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('aos-animate');
-                    
-                    // Добавляем задержку для последовательной анимации
-                    const delay = entry.target.getAttribute('data-aos-delay');
-                    if (delay) {
-                        entry.target.style.transitionDelay = delay + 'ms';
-                    }
+
+    // =====================
+    // MODALS
+    // =====================
+    function initModals() {
+        // Request modal
+        const openBtn = document.getElementById('openRequestModal');
+        const closeBtn = document.getElementById('closeRequestModal');
+        const requestModal = document.getElementById('requestModal');
+
+        if (openBtn && requestModal) {
+            openBtn.addEventListener('click', () => openModal(requestModal));
+        }
+        if (closeBtn && requestModal) {
+            closeBtn.addEventListener('click', () => closeModalEl(requestModal));
+        }
+
+        // Portfolio cards -> project modals
+        document.querySelectorAll('.portfolio-card').forEach(card => {
+            const handler = () => {
+                const projectId = card.dataset.project;
+                const modal = document.getElementById(projectId + 'Modal');
+                if (modal) openModal(modal);
+            };
+            card.addEventListener('click', handler);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handler();
                 }
             });
-        }, observerOptions);
-        
-        animateElements.forEach(el => {
-            observer.observe(el);
         });
-        
-        // Parallax эффект для header
-        const header = document.querySelector('header');
-        const headerBg = document.querySelector('.header-bg');
-        
-        if (headerBg) {
-            window.addEventListener('scroll', () => {
-                const scrolled = window.pageYOffset;
-                const rate = scrolled * -0.5;
-                headerBg.style.transform = `translateY(${rate}px)`;
-            });
-        }
-    }
-    
-    // Модальные окна
-    function initModals() {
-        const requestModal = document.getElementById('requestModal');
-        const openModalBtn = document.getElementById('openModal');
-        const closeModalBtn = document.getElementById('closeModal');
-        
-        if (openModalBtn && requestModal) {
-            openModalBtn.addEventListener('click', () => openModal(requestModal));
-        }
-        
-        if (closeModalBtn && requestModal) {
-            closeModalBtn.addEventListener('click', () => closeModalDialog(requestModal));
-        }
-        
-        // Закрытие при клике вне окна
+
+        // Close on backdrop click
         document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal') || e.target.classList.contains('project-modal')) {
-                const modal = e.target;
-                // Удаляем все перемещённые кнопки перед закрытием
-                const movedBtns = document.querySelectorAll('.close-modal.moved-to-body');
-                movedBtns.forEach(btn => btn.remove());
-                // Возвращаем оригинальные кнопки
-                const originalBtns = modal.querySelectorAll('.close-modal');
-                originalBtns.forEach(btn => {
-                    btn.style.display = '';
-                    btn.classList.remove('moved-to-body');
-                });
-                closeModalDialog(modal);
+            if (e.target.classList.contains('modal-backdrop')) {
+                const overlay = e.target.closest('.modal-overlay');
+                if (overlay) closeModalEl(overlay);
             }
         });
-        
-        // Закрытие по Escape
+
+        // Close on Escape
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                // Удаляем все перемещённые кнопки перед закрытием
-                const movedBtns = document.querySelectorAll('.close-modal.moved-to-body');
-                movedBtns.forEach(btn => btn.remove());
-                // Возвращаем оригинальные кнопки
-                const activeModals = document.querySelectorAll('.modal.active, .project-modal.active');
-                activeModals.forEach(modal => {
-                    const originalBtns = modal.querySelectorAll('.close-modal');
-                    originalBtns.forEach(btn => {
-                        btn.style.display = '';
-                        btn.classList.remove('moved-to-body');
-                    });
-                    closeModalDialog(modal);
-                });
+                const active = document.querySelector('.modal-overlay.active');
+                if (active) closeModalEl(active);
             }
         });
     }
-    
-    // Функции открытия/закрытия модальных окон
+
     function openModal(modal) {
-        // Сначала очищаем все предыдущие перемещённые кнопки
-        const movedBtns = document.querySelectorAll('.close-modal.moved-to-body');
-        movedBtns.forEach(btn => btn.remove());
-        
-        // Возвращаем все оригинальные кнопки в исходное состояние
-        const allCloseBtns = document.querySelectorAll('.close-modal');
-        allCloseBtns.forEach(btn => {
-            btn.style.display = '';
-            btn.classList.remove('moved-to-body');
-        });
-        
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        
-        // На мобилках перемещаем кнопку закрытия в body для правильного fixed позиционирования
-        if (window.innerWidth <= 768) {
-            const closeBtn = modal.querySelector('.close-modal');
-            if (closeBtn) {
-                closeBtn.classList.add('moved-to-body');
-                const clonedBtn = closeBtn.cloneNode(true);
-                clonedBtn.classList.add('moved-to-body');
-                // Устанавливаем обработчик закрытия
-                clonedBtn.onclick = function() {
-                    closeModalDialog(modal);
-                };
-                if (closeBtn.id) {
-                    clonedBtn.id = closeBtn.id + '-mobile';
-                }
-                closeBtn.style.display = 'none';
-                document.body.appendChild(clonedBtn);
-            }
-        }
-        
-        // Фокус на первом элементе формы
+
         setTimeout(() => {
-            const firstInput = modal.querySelector('input, textarea, button');
+            const firstInput = modal.querySelector('input, textarea, button.modal-close');
             if (firstInput) firstInput.focus();
         }, 100);
     }
-    
-    function closeModalDialog(modal) {
-        // Удаляем все перемещённые кнопки из body
-        const movedBtns = document.querySelectorAll('.close-modal.moved-to-body');
-        movedBtns.forEach(btn => btn.remove());
-        
-        // Возвращаем оригинальные кнопки
-        const originalBtns = modal.querySelectorAll('.close-modal');
-        originalBtns.forEach(btn => {
-            btn.style.display = '';
-            btn.classList.remove('moved-to-body');
-        });
-        
+
+    function closeModalEl(modal) {
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        document.body.style.overflow = 'hidden'; // keep hidden since page doesn't scroll
     }
-    
-    // Карточки проектов
-    function initProjectCards() {
-        const portfolioCards = document.querySelectorAll('.portfolio-card');
-        
-        portfolioCards.forEach(card => {
-            // Поддержка клавиатуры
-            card.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    card.click();
-                }
-            });
-            
-            // Добавляем hover эффект при фокусе
-            card.addEventListener('focus', function() {
-                this.style.transform = 'translateY(-10px) scale(1.02)';
-            });
-            
-            card.addEventListener('blur', function() {
-                this.style.transform = '';
-            });
-        });
-    }
-    
-    // Формы с валидацией
+
+    // Global for onclick attributes in HTML
+    window.closeProjectModal = function (projectId) {
+        const modal = document.getElementById(projectId + 'Modal');
+        if (modal) closeModalEl(modal);
+    };
+
+    // =====================
+    // FORMS
+    // =====================
     function initForms() {
         const forms = [
             { id: 'requestForm', fields: ['modalName', 'modalContact', 'modalSubject', 'modalMessage'] },
             { id: 'contactForm', fields: ['name', 'contact2', 'subject', 'message'] }
         ];
-        
-        forms.forEach(formConfig => {
-            const form = document.getElementById(formConfig.id);
-            if (form) {
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Валидация
-                    let isValid = true;
-                    const formData = {};
-                    
-                    formConfig.fields.forEach(fieldId => {
-                        const field = document.getElementById(fieldId);
-                        if (field) {
-                            const value = field.value.trim();
-                            
-                            if (!value) {
-                                isValid = false;
-                                showFieldError(field, 'Это поле обязательно для заполнения');
-                            } else {
-                                clearFieldError(field);
-                                formData[fieldId.replace('modal', '').toLowerCase()] = value;
-                            }
-                        }
-                    });
-                    
-                    // Email или телефон валидация
-                    const contactField = formConfig.fields.find(f => f.includes('contact'));
+
+        forms.forEach(cfg => {
+            const form = document.getElementById(cfg.id);
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let valid = true;
+                const data = {};
+
+                cfg.fields.forEach(fid => {
+                    const field = document.getElementById(fid);
+                    if (!field) return;
+                    const val = field.value.trim();
+
+                    if (!val) {
+                        valid = false;
+                        showFieldError(field, 'Обязательное поле');
+                    } else {
+                        clearFieldError(field);
+                        data[fid.replace('modal', '').toLowerCase()] = val;
+                    }
+                });
+
+                // Validate contact
+                const contactId = cfg.fields.find(f => f.includes('contact') || f.includes('Contact'));
+                if (contactId) {
+                    const contactField = document.getElementById(contactId);
                     if (contactField) {
-                        const contactInput = document.getElementById(contactField);
-                        if (contactInput) {
-                            const value = contactInput.value.trim();
-                            if (value && !isValidContact(value)) {
-                                isValid = false;
-                                showFieldError(contactInput, 'Введите корректный email или телефон');
-                            }
+                        const v = contactField.value.trim();
+                        if (v && !isValidContact(v)) {
+                            valid = false;
+                            showFieldError(contactField, 'Введите корректный email или телефон');
                         }
                     }
-                    
-                    if (isValid) {
-                        sendContactRequest(formData, formConfig.id);
-                    }
-                });
-                
-                // Очистка ошибок при вводе
-                formConfig.fields.forEach(fieldId => {
-                    const field = document.getElementById(fieldId);
-                    if (field) {
-                        field.addEventListener('input', () => clearFieldError(field));
-                    }
-                });
-            }
+                }
+
+                if (valid) sendContactRequest(data, cfg.id);
+            });
+
+            // Clear errors on input
+            cfg.fields.forEach(fid => {
+                const field = document.getElementById(fid);
+                if (field) {
+                    field.addEventListener('input', () => clearFieldError(field));
+                }
+            });
         });
     }
-    
-    // Валидация контактов
-    function isValidContact(value) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const phoneRegex = /^[\d\s\-\+\(\)]+$/;
-        return emailRegex.test(value) || phoneRegex.test(value);
+
+    function isValidContact(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || /^[\d\s\-\+\(\)]+$/.test(val);
     }
-    
-    // Показать ошибку поля
-    function showFieldError(field, message) {
+
+    function showFieldError(field, msg) {
         field.classList.add('error');
-        
-        // Удаляем старую ошибку если есть
-        const oldError = field.parentElement.querySelector('.field-error');
-        if (oldError) oldError.remove();
-        
-        // Добавляем новую
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'field-error';
-        errorDiv.textContent = message;
-        errorDiv.style.color = 'var(--danger)';
-        errorDiv.style.fontSize = '0.875rem';
-        errorDiv.style.marginTop = '4px';
-        field.parentElement.appendChild(errorDiv);
+        const old = field.parentElement.querySelector('.field-error');
+        if (old) old.remove();
+        const div = document.createElement('div');
+        div.className = 'field-error';
+        div.textContent = msg;
+        field.parentElement.appendChild(div);
     }
-    
-    // Очистить ошибку поля
+
     function clearFieldError(field) {
         field.classList.remove('error');
-        const error = field.parentElement.querySelector('.field-error');
-        if (error) error.remove();
+        const err = field.parentElement.querySelector('.field-error');
+        if (err) err.remove();
     }
-    
-    // Отправка запроса
+
     function sendContactRequest(data, formId) {
-        const formElement = document.getElementById(formId);
-        const submitButton = formElement.querySelector('button[type="submit"]');
-        const originalButtonContent = submitButton.innerHTML;
-        
-        // Показываем индикатор загрузки
-        submitButton.disabled = true;
-        submitButton.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Отправка...';
-        
-        // Подготовка данных для API
+        const form = document.getElementById(formId);
+        const btn = form.querySelector('button[type="submit"]');
+        const originalHTML = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Отправка...';
+
         const apiData = {
             name: data.name || '',
-            email: data.contact || data.email || '',
+            email: data.contact || data.contact2 || data.email || '',
             subject: data.subject || '',
             message: data.message || ''
         };
-        
+
         fetch('https://waznaw.ru/api/Contact/send', {
             method: 'POST',
-            headers: {
-                'Accept': '*/*',
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Accept': '*/*', 'Content-Type': 'application/json' },
             body: JSON.stringify(apiData)
         })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        })
-        .then(result => {
-            // Успешная отправка
-            showAlert(
-                'Отлично!',
-                'Ваше сообщение успешно отправлено. Мы свяжемся с вами в ближайшее время.',
-                'success'
-            );
-            
-            // Сброс формы
-            formElement.reset();
-            
-            // Закрытие модального окна если это форма заявки
-            if (formId === 'requestForm') {
-                const modal = document.getElementById('requestModal');
-                setTimeout(() => closeModalDialog(modal), 1000);
-            }
-            
-            // Добавляем конфетти эффект
-            createConfetti();
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            showAlert(
-                'Упс, что-то пошло не так',
-                'Произошла ошибка при отправке. Пожалуйста, попробуйте позже или свяжитесь с нами напрямую.',
-                'error'
-            );
-        })
-        .finally(() => {
-            // Восстанавливаем кнопку
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalButtonContent;
-        });
+            .then(res => {
+                if (!res.ok) throw new Error('Network error');
+                return res.json();
+            })
+            .then(() => {
+                showAlert('Отлично!', 'Сообщение успешно отправлено. Мы свяжемся с вами.', 'success');
+                form.reset();
+
+                if (formId === 'requestForm') {
+                    const modal = document.getElementById('requestModal');
+                    setTimeout(() => closeModalEl(modal), 1000);
+                }
+
+                createConfetti();
+            })
+            .catch(() => {
+                showAlert('Ошибка', 'Не удалось отправить. Попробуйте позже или напишите напрямую.', 'error');
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            });
     }
-    
-    // Показать уведомление
-    function showAlert(title, message, type = 'success') {
+
+    // =====================
+    // ALERT / TOAST
+    // =====================
+    function showAlert(title, message, type) {
         const alert = document.getElementById('customAlert');
-        const alertTitle = document.getElementById('alertTitle');
-        const alertMessage = document.getElementById('alertMessage');
-        const alertIcon = alert.querySelector('.alert-icon i');
-        
-        alertTitle.textContent = title;
-        alertMessage.textContent = message;
-        
+        const titleEl = document.getElementById('alertTitle');
+        const msgEl = document.getElementById('alertMessage');
+        const icon = alert.querySelector('.alert-icon i');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
         alert.className = `custom-alert ${type}`;
-        alertIcon.className = type === 'success' 
-            ? 'fas fa-check-circle' 
-            : 'fas fa-exclamation-circle';
-        
+        icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+
         alert.classList.add('show');
-        
-        // Автоматическое скрытие через 5 секунд
-        setTimeout(() => {
-            alert.classList.remove('show');
-        }, 5000);
+        setTimeout(() => alert.classList.remove('show'), 5000);
     }
-    
-    // Закрытие алерта
+
     const closeAlertBtn = document.getElementById('closeAlert');
     if (closeAlertBtn) {
-        closeAlertBtn.addEventListener('click', function() {
+        closeAlertBtn.addEventListener('click', () => {
             document.getElementById('customAlert').classList.remove('show');
         });
     }
-    
-    // Плавная прокрутка
-    function initSmoothScroll() {
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href !== '#' && href !== '') {
-                    e.preventDefault();
-                    const target = document.querySelector(href);
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                }
-            });
-        });
-    }
-    
-    // Улучшенная доступность
-    function initAccessibility() {
-        // Skip to content link
-        const skipLink = document.createElement('a');
-        skipLink.href = '#services';
-        skipLink.className = 'visually-hidden';
-        skipLink.textContent = 'Перейти к содержанию';
-        skipLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            document.getElementById('services').focus();
-        });
-        document.body.insertBefore(skipLink, document.body.firstChild);
-        
-        // Анимация только если пользователь не предпочитает reduced motion
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.querySelectorAll('[data-aos]').forEach(el => {
-                el.removeAttribute('data-aos');
-                el.removeAttribute('data-aos-delay');
-            });
-        }
-    }
-    
-    // Конфетти эффект при успешной отправке
+
+    // =====================
+    // CONFETTI
+    // =====================
     function createConfetti() {
-        const colors = ['#7C3AED', '#10B981', '#F59E0B', '#EF4444', '#3B82F6'];
-        const confettiCount = 50;
-        
-        for (let i = 0; i < confettiCount; i++) {
-            const confetti = document.createElement('div');
-            confetti.style.cssText = `
-                position: fixed;
-                width: 10px;
-                height: 10px;
-                background: ${colors[Math.floor(Math.random() * colors.length)]};
-                left: ${Math.random() * 100}%;
-                top: -10px;
-                opacity: ${Math.random() + 0.5};
-                transform: rotate(${Math.random() * 360}deg);
-                animation: confetti-fall ${Math.random() * 3 + 2}s ease-out;
-                z-index: 9999;
-                pointer-events: none;
+        const colors = ['#818cf8', '#22d3ee', '#f472b6', '#34d399', '#fbbf24'];
+        for (let i = 0; i < 40; i++) {
+            const el = document.createElement('div');
+            el.style.cssText = `
+                position:fixed; width:8px; height:8px; border-radius:2px;
+                background:${colors[Math.floor(Math.random() * colors.length)]};
+                left:${Math.random() * 100}%; top:-10px;
+                opacity:${Math.random() * 0.5 + 0.5};
+                transform:rotate(${Math.random() * 360}deg);
+                animation:confetti-fall ${Math.random() * 2 + 1.5}s ease-out forwards;
+                z-index:9999; pointer-events:none;
             `;
-            document.body.appendChild(confetti);
-            
-            setTimeout(() => confetti.remove(), 5000);
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
         }
     }
-    
-    // CSS для анимации конфетти
-    if (!document.getElementById('confetti-styles')) {
-        const style = document.createElement('style');
-        style.id = 'confetti-styles';
-        style.textContent = `
-            @keyframes confetti-fall {
-                to {
-                    transform: translateY(100vh) rotate(360deg);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-});
 
-// Управление модальными окнами проектов (глобальные функции для onclick)
-function openProjectModal(projectId) {
-    const modal = document.getElementById(`${projectId}Modal`);
-    if (modal) {
-        // Сначала очищаем все предыдущие перемещённые кнопки
-        const movedBtns = document.querySelectorAll('.close-modal.moved-to-body');
-        movedBtns.forEach(btn => btn.remove());
-        
-        // Возвращаем все оригинальные кнопки в исходное состояние
-        const allCloseBtns = document.querySelectorAll('.close-modal');
-        allCloseBtns.forEach(btn => {
-            btn.style.display = '';
-            btn.classList.remove('moved-to-body');
-        });
-        
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        
-        // На мобилках перемещаем кнопку закрытия в body для правильного fixed позиционирования
-        if (window.innerWidth <= 768) {
-            const closeBtn = modal.querySelector('.close-modal');
-            if (closeBtn) {
-                closeBtn.classList.add('moved-to-body');
-                const clonedBtn = closeBtn.cloneNode(true);
-                clonedBtn.classList.add('moved-to-body');
-                // Устанавливаем обработчик закрытия для проектных модалок
-                clonedBtn.onclick = function() {
-                    closeModal(projectId);
-                };
-                closeBtn.style.display = 'none';
-                document.body.appendChild(clonedBtn);
-            }
+    // Confetti keyframes
+    if (!document.getElementById('confetti-css')) {
+        const s = document.createElement('style');
+        s.id = 'confetti-css';
+        s.textContent = `@keyframes confetti-fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}`;
+        document.head.appendChild(s);
+    }
+
+    // =====================
+    // ACCESSIBILITY
+    // =====================
+    function initAccessibility() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.mesh-blob').forEach(b => b.style.animation = 'none');
         }
-        
-        // Анимация появления
-        setTimeout(() => {
-            const content = modal.querySelector('.modal-content');
-            if (content) {
-                content.style.transform = 'scale(1) translateY(0)';
-            }
-        }, 10);
     }
-}
 
-function closeModal(projectId) {
-    const modal = document.getElementById(`${projectId}Modal`);
-    if (modal) {
-        // Удаляем все перемещённые кнопки из body
-        const movedBtns = document.querySelectorAll('.close-modal.moved-to-body');
-        movedBtns.forEach(btn => btn.remove());
-        
-        // Возвращаем оригинальные кнопки
-        const originalBtns = modal.querySelectorAll('.close-modal');
-        originalBtns.forEach(btn => {
-            btn.style.display = '';
-            btn.classList.remove('moved-to-body');
-        });
-        
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-}
-
-// Preloader (опционально)
-window.addEventListener('load', function() {
-    // Убираем preloader если он есть
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-        preloader.style.opacity = '0';
-        setTimeout(() => preloader.remove(), 300);
-    }
-    
-    // Добавляем класс loaded для анимаций
-    document.body.classList.add('loaded');
 });
 
-// Обработка ошибок изображений (fallback)
-document.addEventListener('error', function(e) {
-    if (e.target.tagName === 'IMG') {
-        e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTJFOEYwIi8+CjxwYXRoIGQ9Ik0xNTAgMTUwSDI1MFYyMDBIMTUwVjE1MFoiIGZpbGw9IiM5NEEzQjgiLz4KPC9zdmc+';
-        e.target.alt = 'Изображение недоступно';
-    }
-}, true);
-
-// Performance monitoring (опционально)
+// Performance
 if (window.performance && performance.navigation.type === 0) {
-    window.addEventListener('load', function() {
+    window.addEventListener('load', () => {
         setTimeout(() => {
-            const perfData = performance.getEntriesByType('navigation')[0];
-            if (perfData) {
-                console.log('Page Load Time:', Math.round(perfData.loadEventEnd - perfData.fetchStart), 'ms');
-            }
+            const p = performance.getEntriesByType('navigation')[0];
+            if (p) console.log('Load:', Math.round(p.loadEventEnd - p.fetchStart), 'ms');
         }, 0);
     });
 }
