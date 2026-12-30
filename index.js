@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const pills = document.querySelectorAll('.nav-pill');
         const panels = document.querySelectorAll('.section-panel');
 
+        panels.forEach(panel => { panel.inert = !panel.classList.contains('active'); });
         pills.forEach(pill => {
             pill.addEventListener('click', () => {
                 const target = pill.dataset.section;
@@ -42,6 +43,8 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        panels.forEach(panel => { panel.inert = panel !== targetPanel; });
+
         // Animate out current
         if (currentPanel) {
             currentPanel.classList.add('exit-up');
@@ -49,9 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Animate in target
-        requestAnimationFrame(() => {
-            targetPanel.classList.add('active');
-        });
+        targetPanel.classList.remove('exit-up');
+        targetPanel.classList.add('active');
 
         // Cleanup exit class
         if (currentPanel) {
@@ -137,7 +139,148 @@ document.addEventListener('DOMContentLoaded', function () {
     // =====================
     // MODALS
     // =====================
+    // Only load project screenshots when the visitor opens that project.
+    const screenshots = {
+        hub: [
+            ['hub-home.jpg', 'Рабочий стол', 'Сводка по серверу, свободному месту и приложениям'],
+            ['hub-files.jpg', 'Файлы', 'Файлы и папки в хранилище сервера'],
+            ['hub-photos.jpg', 'Фотографии', 'Фотографии из альбомов, сгруппированные по датам'],
+            ['hub-system.jpg', 'Нагрузка', 'График нагрузки, память, диски и активные процессы'],
+            ['hub-docker.jpg', 'Контейнеры Docker', 'Нагрузка и команды для контейнера базы данных'],
+            ['hub-settings.jpg', 'Настройки Docker', 'Лимиты CPU, памяти, процессов и число попыток перезапуска']
+        ],
+        weather: [
+            ['weather-dark.png', 'Тёмная тема', 'Текущая погода и почасовой прогноз в тёмной теме'],
+            ['weather-light.png', 'Светлая тема', 'Текущая погода и почасовой прогноз в светлой теме'],
+            ['weather-hourly.png', 'По часам', 'Прогноз на ближайшие 24 часа'],
+            ['weather-week.png', 'На неделю', 'Прогноз на семь дней с температурой и осадками'],
+            ['weather-history.png', 'История', 'Список недавних запросов погоды']
+        ]
+    };
+
+    const viewer = document.getElementById('photoViewer');
+    const viewport = viewer.querySelector('.viewer-image');
+    const fullImage = viewport.querySelector('img');
+    const fit = viewer.querySelector('.viewer-fit');
+    let gallery = null;
+    let modalTrigger = null;
+
+    function setZoom(zoomed) {
+        viewport.classList.toggle('zoomed', zoomed);
+        fit.title = zoomed ? 'Показать целиком' : 'Увеличить';
+        fit.setAttribute('aria-label', fit.title);
+        fit.querySelector('i').className = zoomed ? 'fas fa-magnifying-glass-minus' : 'fas fa-magnifying-glass-plus';
+        viewport.scrollLeft = zoomed ? (viewport.scrollWidth - viewport.clientWidth) / 2 : 0;
+        viewport.scrollTop = zoomed ? (viewport.scrollHeight - viewport.clientHeight) / 2 : 0;
+    }
+
+    function renderViewer() {
+        const [file, title, alt] = gallery.items[gallery.index];
+        fullImage.src = 'images/' + file;
+        fullImage.alt = alt;
+        setZoom(false);
+        viewer.querySelector('.viewer-caption').textContent = title;
+        viewer.querySelector('.viewer-count').textContent = (gallery.index + 1) + ' / ' + gallery.items.length;
+    }
+
+    function navigateImages(event, group) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        if (viewer.open && viewport.classList.contains('zoomed') && event.target === viewport) return;
+        event.preventDefault();
+        group.step(event.key === 'ArrowRight' ? 1 : -1);
+        if (!viewer.open && event.target.closest('.gallery-thumbs')) {
+            group.thumbs[group.index].focus({ preventScroll: true });
+        }
+    }
+
+    function enableSwipe(element, step) {
+        let start;
+        element.addEventListener('touchstart', event => {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, { passive: true });
+        element.addEventListener('touchend', event => {
+            if (!start || event.touches.length || element.classList.contains('zoomed')) return;
+            const dx = event.changedTouches[0].clientX - start.clientX;
+            const dy = event.changedTouches[0].clientY - start.clientY;
+            start = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+        }, { passive: true });
+    }
+
+    function prepareGallery(root) {
+        if (!root || root.childElementCount) return;
+        const items = screenshots[root.dataset.gallery];
+        root.innerHTML = `
+            <button class="gallery-preview" type="button" aria-haspopup="dialog">
+                <img alt="">
+                <i class="fas fa-expand" aria-hidden="true"></i>
+            </button>
+            <div class="gallery-label" aria-live="polite"></div>
+            <div class="gallery-thumbs"></div>`;
+        const preview = root.querySelector('.gallery-preview');
+        const image = preview.querySelector('img');
+        const thumbs = root.querySelector('.gallery-thumbs');
+
+        function select(index) {
+            group.index = index;
+            const [file, title, alt] = items[index];
+            image.src = 'images/' + file;
+            image.alt = alt;
+            preview.setAttribute('aria-label', 'Открыть крупно — ' + title);
+            root.querySelector('.gallery-label').textContent = title + ' · ' + (index + 1) + ' из ' + items.length;
+            group.thumbs.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+            if (viewer.open && gallery === group) renderViewer();
+        }
+
+        const group = {
+            items,
+            index: 0,
+            thumbs: [],
+            step(delta) { select((this.index + delta + items.length) % items.length); }
+        };
+        items.forEach(([file, title], index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('aria-label', title);
+            button.title = title;
+            const thumb = new Image();
+            thumb.alt = '';
+            thumb.src = 'images/' + file;
+            button.append(thumb);
+            button.addEventListener('click', () => select(index));
+            thumbs.append(button);
+            group.thumbs.push(button);
+        });
+
+        select(0);
+        root.addEventListener('keydown', event => navigateImages(event, group));
+        enableSwipe(preview, delta => group.step(delta));
+        function openViewer() {
+            gallery = group;
+            renderViewer();
+            viewer.showModal();
+        }
+        preview.addEventListener('click', openViewer);
+        root.closest('.modal-body').querySelector('.show-settings')?.addEventListener('click', () => {
+            select(items.findIndex(([file]) => file === 'hub-settings.jpg'));
+            openViewer();
+        });
+    }
+
+    viewer.querySelector('.viewer-prev').addEventListener('click', () => gallery.step(-1));
+    viewer.querySelector('.viewer-next').addEventListener('click', () => gallery.step(1));
+    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('keydown', event => navigateImages(event, gallery));
+    viewer.addEventListener('click', event => {
+        if (event.target === viewer || event.target === viewport) viewer.close();
+    });
+    viewer.addEventListener('close', () => { gallery = null; });
+    enableSwipe(viewport, delta => gallery.step(delta));
+    fit.addEventListener('click', () => setZoom(!viewport.classList.contains('zoomed')));
+    fullImage.addEventListener('click', () => fit.click());
+
     function initModals() {
+        document.querySelectorAll('.modal-overlay').forEach(modal => { modal.inert = true; });
         // Request modal
         const openBtn = document.getElementById('openRequestModal');
         const closeBtn = document.getElementById('closeRequestModal');
@@ -155,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const handler = () => {
                 const projectId = card.dataset.project;
                 const modal = document.getElementById(projectId + 'Modal');
-                if (modal) openModal(modal);
+                if (modal) openModal(modal, card);
             };
             card.addEventListener('click', handler);
             card.addEventListener('keydown', (e) => {
@@ -176,28 +319,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Close on Escape
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
+            if (e.key === 'Escape' && !viewer.open) {
                 const active = document.querySelector('.modal-overlay.active');
                 if (active) closeModalEl(active);
             }
         });
     }
 
-    function openModal(modal) {
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+    function setBackgroundInert(value) {
+        document.querySelectorAll('main, .glass-nav, .theme-toggle, .site-footer').forEach(el => {
+            el.inert = value;
+        });
+    }
 
-        setTimeout(() => {
-            const firstInput = modal.querySelector('input, textarea, button.modal-close');
-            if (firstInput) firstInput.focus();
-        }, 100);
+    function openModal(modal, trigger = document.activeElement) {
+        modalTrigger = trigger;
+        prepareGallery(modal.querySelector('.project-gallery'));
+        modal.inert = false;
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-hidden', 'false');
+        modal.classList.add('active');
+        modal.querySelectorAll('.modal-dialog, .modal-body').forEach(el => { el.scrollTop = 0; });
+        modal.querySelector('.modal-close').focus({ preventScroll: true });
+        setBackgroundInert(true);
     }
 
     function closeModalEl(modal) {
+        if (!modal.classList.contains('active')) return;
+        setBackgroundInert(false);
         modal.classList.remove('active');
+        modalTrigger?.focus({ preventScroll: true });
+        modal.inert = true;
+        modal.removeAttribute('aria-modal');
         modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = 'hidden'; // keep hidden since page doesn't scroll
     }
 
     // Global for onclick attributes in HTML

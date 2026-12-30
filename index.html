@@ -68,19 +68,19 @@
     <nav class="glass-nav" role="navigation" aria-label="Основная навигация">
         <span class="nav-logo">W</span>
         <div class="nav-pills">
-            <button class="nav-pill active" data-section="home" aria-current="page">
+            <button class="nav-pill active" data-section="home" aria-label="Главная" aria-current="page">
                 <i class="fas fa-home" aria-hidden="true"></i>
                 <span>Главная</span>
             </button>
-            <button class="nav-pill" data-section="services">
+            <button class="nav-pill" data-section="services" aria-label="Направления">
                 <i class="fas fa-cube" aria-hidden="true"></i>
                 <span>Направления</span>
             </button>
-            <button class="nav-pill" data-section="projects">
+            <button class="nav-pill" data-section="projects" aria-label="Проекты">
                 <i class="fas fa-folder-open" aria-hidden="true"></i>
                 <span>Проекты</span>
             </button>
-            <button class="nav-pill" data-section="contact">
+            <button class="nav-pill" data-section="contact" aria-label="Контакт">
                 <i class="fas fa-envelope" aria-hidden="true"></i>
                 <span>Контакт</span>
             </button>
@@ -181,6 +181,7 @@
                         </article>
 
                         <article class="portfolio-card" data-project="weather" role="button" tabindex="0">
+                            <span class="photo-count" aria-label="5 скриншотов"><i class="fas fa-images" aria-hidden="true"></i> 5</span>
                             <div class="portfolio-icon weather">
                                 <i class="fas fa-cloud-sun"></i>
                             </div>
@@ -192,16 +193,17 @@
                             <p class="portfolio-desc">Точный прогноз погоды с интуитивным интерфейсом</p>
                         </article>
 
-                        <article class="portfolio-card" data-project="telegram" role="button" tabindex="0">
-                            <div class="portfolio-icon telegram">
-                                <i class="fab fa-telegram-plane"></i>
+                        <article class="portfolio-card" data-project="hub" role="button" tabindex="0">
+                            <span class="photo-count" aria-label="6 скриншотов"><i class="fas fa-images" aria-hidden="true"></i> 6</span>
+                            <div class="portfolio-icon hub">
+                                <i class="fas fa-server"></i>
                             </div>
-                            <h3 class="portfolio-name">Telegram Bot</h3>
+                            <h3 class="portfolio-name">Waznaw Hub</h3>
                             <div class="portfolio-status">
                                 <span class="status-dot"></span>
                                 <span>Online</span>
                             </div>
-                            <p class="portfolio-desc">Площадка для перекупов техники с проверенными продавцами</p>
+                            <p class="portfolio-desc">Файлы, фотографии и управление Docker в браузере</p>
                         </article>
 
                         <article class="portfolio-card" data-project="ess" role="button" tabindex="0">
@@ -431,6 +433,7 @@
                 </div>
             </div>
             <div class="modal-body">
+                <div class="project-gallery" data-gallery="weather" aria-label="Скриншоты Weather App" role="group"></div>
                 <div class="project-meta">
                     <div class="meta-item">
                         <i class="fas fa-calendar-alt"></i>
@@ -477,59 +480,52 @@
         </div>
     </div>
 
-    <!-- Telegram Bot Modal -->
-    <div id="telegramModal" class="modal-overlay" role="dialog" aria-labelledby="telegramModalTitle" aria-hidden="true">
+    <!-- Waznaw Hub -->
+    <div id="hubModal" class="modal-overlay" role="dialog" aria-labelledby="hubModalTitle" aria-hidden="true">
         <div class="modal-backdrop"></div>
         <div class="modal-dialog">
-            <button class="modal-close" onclick="closeProjectModal('telegram')" aria-label="Закрыть">
+            <button class="modal-close" onclick="closeProjectModal('hub')" aria-label="Закрыть">
                 <i class="fas fa-times desktop-icon" aria-hidden="true"></i>
                 <i class="fas fa-arrow-left mobile-icon" aria-hidden="true"></i>
             </button>
             <div class="modal-header">
-                <h3 id="telegramModalTitle">Telegram Bot</h3>
+                <h3 id="hubModalTitle">Waznaw Hub</h3>
                 <div class="portfolio-status">
                     <span class="status-dot"></span>
                     <span>Online</span>
                 </div>
             </div>
             <div class="modal-body">
+                <p class="project-lead">Рабочий стол для своего сервера. Открываете его в браузере и видите, где лежат файлы, сколько места осталось и какие приложения работают.</p>
+                <div class="project-gallery" data-gallery="hub" aria-label="Скриншоты Waznaw Hub" role="group"></div>
+                <p class="demo-note">Снимки локальной версии Hub с тестовыми данными.</p>
                 <div class="project-meta">
                     <div class="meta-item">
-                        <i class="fas fa-calendar-alt"></i>
+                        <i class="fas fa-link" aria-hidden="true"></i>
                         <div>
-                            <span>Дата запуска</span>
-                            <strong>1 ноября 2025</strong>
+                            <span>Вход в Waznaw Hub</span>
+                            <a href="https://nas.waznaw.ru/" target="_blank" rel="noopener noreferrer">nas.waznaw.ru <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                     </div>
                     <div class="meta-item">
-                        <i class="fas fa-link"></i>
-                        <div>
-                            <span>Ссылка</span>
-                            <a href="https://t.me/testwaznaw_bot" target="_blank" rel="noopener noreferrer">@testwaznaw_bot</a>
-                        </div>
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <div><span>Доступ</span><strong>По учётной записи</strong></div>
                     </div>
                 </div>
                 <div class="project-description">
-                    <h4>Описание проекта</h4>
-                    <p>
-                        Площадка типа Авито для перекупов техники с проверенными продавцами.
-                        Удобный интерфейс для поиска и покупки техники. Безопасные сделки.
-                    </p>
-                    <h4>Ключевые функции</h4>
-                    <p>
-                        &bull; Каталог техники с детальными описаниями<br>
-                        &bull; Система верификации продавцов<br>
-                        &bull; Удобный поиск и фильтрация<br>
-                        &bull; Безопасные сделки<br>
-                        &bull; Уведомления о новых предложениях
-                    </p>
+                    <h4>Файлы и фотографии</h4>
+                    <p>Загрузили снимки с телефона? Откройте тот же альбом на ноутбуке, выберите лучшие кадры и отправьте ссылку на папку. Если удалили файл по ошибке, его можно вернуть из корзины.</p>
+                    <h4>Приложения и Docker</h4>
+                    <p>Допустим, резервное копирование замедляет сайт. В сводке видно, какое приложение заняло память и загрузило процессор. Если оно работает в отдельном контейнере Docker, владелец может ограничить его ресурсы, не останавливая остальные приложения.</p>
+                    <p>Для каждого подключённого контейнера можно задать лимиты процессора, памяти и числа задач. Можно настроить автоматический перезапуск при ошибке и выбрать, сколько раз Docker попробует запустить приложение снова.</p>
+                    <button type="button" class="show-settings" aria-haspopup="dialog"><i class="fas fa-sliders" aria-hidden="true"></i> Посмотреть настройки Docker</button>
                     <h4>Технологический стек</h4>
                     <div class="tech-tags">
                         <span>React</span>
-                        <span>C#</span>
-                        <span>Telegram Bot API</span>
-                        <span>.NET Core</span>
-                        <span>REST API</span>
+                        <span>TypeScript</span>
+                        <span>Rust</span>
+                        <span>Docker</span>
+                        <span>WebSocket</span>
                     </div>
                 </div>
             </div>
@@ -627,6 +623,26 @@
             </form>
         </div>
     </div>
+
+    <dialog id="photoViewer" aria-label="Просмотр скриншотов">
+        <div class="viewer-frame">
+            <div class="viewer-bar">
+                <span class="viewer-caption" aria-live="polite"></span>
+                <button type="button" class="viewer-fit" aria-label="Увеличить" title="Увеличить">
+                    <i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="viewer-close" autofocus aria-label="Закрыть просмотр">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="viewer-image" tabindex="0"><img alt=""></div>
+            <div class="viewer-controls">
+                <button type="button" class="viewer-prev" aria-label="Предыдущий скриншот"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <span class="viewer-count"></span>
+                <button type="button" class="viewer-next" aria-label="Следующий скриншот"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </dialog>
 
     <script src="index.js"></script>
 </body>

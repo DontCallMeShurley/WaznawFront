@@ -8,6 +8,8 @@
 
 ## Скриншоты
 
+[Waznaw Hub на большом экране](docs/screenshots/desktop-hub-2560.jpg) · [Hub на телефоне](docs/screenshots/mobile-hub-dark.jpg) · [Настройки Docker](images/hub-settings.jpg) · [Docker на телефоне](docs/screenshots/mobile-docker.jpg) · [Weather App](docs/screenshots/desktop-weather-light.jpg)
+
 ### Desktop — Dark Theme
 
 | Главная | Направления |
@@ -60,6 +62,7 @@ WaznawFront/
 ├── index.html      # Основная HTML-разметка
 ├── style.css       # Стили, темы, анимации
 ├── index.js        # Навигация, модалки, формы, эффекты
+├── images/         # Скриншоты проектов
 ├── favicon.ico     # Иконка сайта
 ├── Dockerfile      # Docker-образ (nginx:alpine)
 ├── nginx.conf      # Конфигурация Nginx
@@ -127,10 +130,12 @@ docker run -d -p 80:80 waznaw-front
 ### Проекты
 - **Waznaw Cloud** — облачные решения (`cloud.waznaw.ru`)
 - **Weather App** — прогноз погоды (`weather.waznaw.ru`)
-- **Telegram Bot** — площадка для перекупов техники
+- **[Waznaw Hub](https://nas.waznaw.ru/)** — рабочий стол, файлы и управление контейнерами Docker
 - **ESS Platform** — генерация сайтов с SEO (`ess.waznaw.ru`)
 
-Каждый проект имеет модальное окно с подробным описанием и ссылкой.
+У каждого проекта есть окно с описанием и ссылкой. У Waznaw Hub шесть снимков, у Weather App пять. В описании Hub есть прямая кнопка перехода к настройкам Docker. Нажмите на основной кадр, чтобы открыть его крупно. Стрелки клавиатуры и свайп переключают снимки. Esc возвращает к проекту.
+
+Снимки Hub сделаны в локальной сборке с тестовыми файлами и показателями сервера. Для входа на стенд нужна учётная запись. Снимки погоды взяты из [репозитория Weather App](https://github.com/DontCallMeShurley/WaznawWeather#скриншоты).
 
 ---
 
